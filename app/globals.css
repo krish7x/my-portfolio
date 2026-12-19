@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-dm-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
 }
 
@@ -64,8 +64,57 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* Inter weight scale — slightly heavier on mobile for legibility */
+:root {
+  --font-weight-body: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-heading: 600;
+  --font-weight-bold: 650;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --font-weight-body: 430;
+    --font-weight-medium: 520;
+    --font-weight-semibold: 630;
+    --font-weight-heading: 640;
+    --font-weight-bold: 670;
+  }
+}
+
 body {
+  font-weight: var(--font-weight-body);
   text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h1.font-semibold,
+h2.font-semibold,
+h3.font-semibold,
+h4.font-semibold {
+  font-weight: var(--font-weight-heading);
+}
+
+.font-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.font-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.font-bold {
+  font-weight: var(--font-weight-bold);
+}
+
+strong,
+b {
+  font-weight: var(--font-weight-semibold);
 }
 
 ::selection {

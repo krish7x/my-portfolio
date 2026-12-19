@@ -4,7 +4,7 @@ import Header from "@/components/layouts/header";
 import { ScrollTop } from "@/components/micros/scroll-top";
 
 import { Analytics } from "./analytics";
-import { dmSans, jetbrainsMono } from "./fonts";
+import { inter, jetbrainsMono } from "./fonts";
 import "./globals.css";
 import { ThemeProvider } from "./providers";
 
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         ></link>
       </head>
       <body
-        className={`${dmSans.variable} ${jetbrainsMono.variable} bg-white font-sans text-zinc-900 antialiased selection:bg-blue-200/60 dark:bg-zinc-950 dark:text-zinc-50`}
+        className={`${inter.variable} ${jetbrainsMono.variable} bg-white font-sans text-zinc-900 antialiased selection:bg-blue-200/60 dark:bg-zinc-950 dark:text-zinc-50`}
       >
         <ThemeProvider>
           <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[600px] overflow-hidden">
