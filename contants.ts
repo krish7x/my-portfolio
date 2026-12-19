@@ -43,7 +43,7 @@ export const WORK_EXPERIENCE = [
     location: "Chennai, Tamil Nadu, India",
     workMode: "Hybrid",
     current: true,
-    highlight: "Forward Deployed Engineering (FDE)",
+    highlight: "Forward Developed Engineer (FDE)",
     roles: [
       {
         role: "Senior Software Engineer I",

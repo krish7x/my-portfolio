@@ -150,7 +150,7 @@ export const WorkCard = ({
 
         {highlight ? (
           <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 sm:mt-4 sm:text-xs dark:bg-cyan-400/10 dark:text-cyan-300">
-            <span aria-hidden>💎</span>
+            <span aria-hidden>🚀</span>
             {highlight}
           </p>
         ) : null}
