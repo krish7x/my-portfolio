@@ -57,15 +57,24 @@ export default function Home() {
           <span className="font-semibold text-zinc-900 dark:text-zinc-100">
             {EXPERIENCE_SUMMARY.yearsOfExperience} years
           </span>{" "}
-          of experience working in product companies across{" "}
+          of experience building products across{" "}
           <span className="font-semibold text-zinc-900 dark:text-zinc-100">
             banking, fintech, travel, and e-commerce
+          </span>
+          . These days I&apos;m focused on{" "}
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+            AI platforms
           </span>{" "}
-          domains. I love solving real-world problems with clean, simple and
-          optimized solutions. When I&apos;m not coding, you&apos;ll catch me
-          sipping coffee, binge-watching{" "}
+          — currently building{" "}
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+            Podium
+          </span>
+          , our internal software factory for cloud agents. I love turning
+          messy, real-world problems into clean, simple, and optimized
+          solutions. When I&apos;m not coding, you&apos;ll catch me sipping
+          coffee, binge-watching{" "}
           <span className="font-medium text-zinc-800 italic dark:text-zinc-200">
-            &quot;Mr. Robot or Silicon Valley&quot;
+            “Mr. Robot” or “Silicon Valley”
           </span>
           , and dreaming up the next big thing.
         </p>
