@@ -41,6 +41,7 @@ export default function Header() {
                 <Link
                   key={route.path}
                   href={route.path}
+                  prefetch={true}
                   className={`rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-colors sm:px-3 sm:text-sm ${
                     isActive
                       ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"

@@ -1,6 +1,9 @@
+"use client";
+
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import { HiOutlineExternalLink } from "react-icons/hi";
+import { useState } from "react";
 
 export const ProjectCard = ({
   src,
@@ -8,19 +11,14 @@ export const ProjectCard = ({
   description,
   link,
   skills,
-  showFullDescription = false,
-  onReadMore,
-  onReadLess,
 }: {
   src: StaticImageData;
   title: string;
   description: string;
   skills: string[];
   link: string;
-  showFullDescription: boolean;
-  onReadMore: () => void;
-  onReadLess: () => void;
 }) => {
+  const [showFullDescription, setShowFullDescription] = useState(false);
   const isLong = description.length > 160;
   const visibleText = showFullDescription
     ? description
@@ -35,7 +33,6 @@ export const ProjectCard = ({
           alt={`${title} preview`}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           src={src}
-          priority
         />
       </div>
 
@@ -57,9 +54,7 @@ export const ProjectCard = ({
             <button
               type="button"
               className="ml-1.5 font-semibold text-blue-600 hover:underline dark:text-cyan-400"
-              onClick={() =>
-                showFullDescription ? onReadLess() : onReadMore()
-              }
+              onClick={() => setShowFullDescription(value => !value)}
             >
               {showFullDescription ? "read less" : "...read more"}
             </button>

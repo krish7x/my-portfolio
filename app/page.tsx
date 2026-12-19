@@ -1,12 +1,10 @@
-"use client";
-
 import WavyText from "@/components/animations/wavy-text";
 import { EducationCard } from "@/components/macros/education-card";
 import { ProjectCard } from "@/components/macros/project-card";
 import Social from "@/components/macros/social";
 import Skills from "@/components/macros/skills";
 import { WorkCard } from "@/components/macros/work-card";
-import { MotionDiv, SectionHeading } from "@/components/micros";
+import { SectionHeading } from "@/components/micros";
 import {
   EDUCATION,
   EXPERIENCE_SUMMARY,
@@ -14,11 +12,8 @@ import {
   WORK_EXPERIENCE,
 } from "@/contants";
 import Image from "next/image";
-import { useState } from "react";
 
 export default function Home() {
-  const [readMore, setReadMore] = useState<number[]>([]);
-
   return (
     <>
       {/* Hero section */}
@@ -35,7 +30,6 @@ export default function Home() {
 
             <WavyText
               text="Hi, I am Krishnakumar Ganesh"
-              replay={true}
               className="text-[26px] leading-[1.2] font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50"
               waveAnimation
             />
@@ -91,15 +85,11 @@ export default function Home() {
           />
           <div className="flex flex-col">
             {WORK_EXPERIENCE.map((val, inx) => (
-              <MotionDiv
+              <WorkCard
                 key={"work-experience-card-" + val.company + inx}
-                index={inx}
-              >
-                <WorkCard
-                  {...val}
-                  isLast={inx === WORK_EXPERIENCE.length - 1}
-                />
-              </MotionDiv>
+                {...val}
+                isLast={inx === WORK_EXPERIENCE.length - 1}
+              />
             ))}
           </div>
         </section>
@@ -113,12 +103,10 @@ export default function Home() {
           />
           <div className="flex flex-col gap-5 sm:gap-6">
             {EDUCATION.map((val, inx) => (
-              <MotionDiv
+              <EducationCard
                 key={"education-card-" + inx}
-                index={inx}
-              >
-                <EducationCard {...val} />
-              </MotionDiv>
+                {...val}
+              />
             ))}
           </div>
         </section>
@@ -132,19 +120,10 @@ export default function Home() {
           />
           <div className="flex flex-col gap-5 sm:gap-6">
             {PROJECTS.map((val, inx) => (
-              <MotionDiv
+              <ProjectCard
                 key={"projects-card-" + inx}
-                index={inx}
-              >
-                <ProjectCard
-                  {...val}
-                  onReadMore={() => setReadMore([...readMore, inx])}
-                  onReadLess={() =>
-                    setReadMore(readMore.filter(item => item !== inx))
-                  }
-                  showFullDescription={readMore.includes(inx)}
-                />
-              </MotionDiv>
+                {...val}
+              />
             ))}
           </div>
         </section>
