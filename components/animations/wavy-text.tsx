@@ -15,9 +15,10 @@ const WavyText: FC<Props> = ({
   duration = 0.05,
   replay,
   waveAnimation,
+  className,
   ...props
 }: Props) => {
-  const letters = Array.from(text);
+  const words = text.split(" ");
 
   const container: Variants = {
     hidden: {
@@ -53,23 +54,35 @@ const WavyText: FC<Props> = ({
 
   return (
     <motion.h1
-      style={{ display: "flex", overflow: "hidden" }}
       variants={container}
       initial="hidden"
       animate={replay ? "visible" : "hidden"}
+      className={`flex flex-wrap items-baseline gap-x-[0.25em] ${className ?? ""}`}
       {...props}
     >
-      {letters.map((letter, index, self) => (
-        <motion.span
-          key={index}
-          variants={child}
-          className="flex gap-1"
+      {words.map((word, wordIndex) => (
+        <span
+          key={wordIndex}
+          className="inline-flex whitespace-nowrap"
         >
-          {letter === " " ? "\u00A0" : letter}
-          {self.length - 1 === index && waveAnimation ? (
-            <div className="animate-wave">👋</div>
+          {Array.from(word).map((letter, letterIndex) => (
+            <motion.span
+              key={letterIndex}
+              variants={child}
+              className="inline-block"
+            >
+              {letter}
+            </motion.span>
+          ))}
+          {wordIndex === words.length - 1 && waveAnimation ? (
+            <motion.span
+              variants={child}
+              className="ml-1.5 inline-block"
+            >
+              👋
+            </motion.span>
           ) : null}
-        </motion.span>
+        </span>
       ))}
     </motion.h1>
   );

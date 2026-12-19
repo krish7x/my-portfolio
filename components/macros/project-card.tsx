@@ -27,7 +27,7 @@ export const ProjectCard = ({
     : description.slice(0, 160);
 
   return (
-    <div className="group relative flex flex-col gap-5 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-sm transition-all hover:border-blue-200 hover:shadow-lg sm:flex-row sm:p-6 dark:border-white/10 dark:bg-zinc-900/60 dark:hover:border-cyan-400/30">
+    <div className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-sm transition-all hover:border-blue-200 hover:shadow-lg sm:flex-row sm:gap-5 sm:p-6 dark:border-white/10 dark:bg-zinc-900/60 dark:hover:border-cyan-400/30">
       <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-xl border border-zinc-200/70 bg-zinc-100 sm:h-24 sm:w-36 dark:border-white/10 dark:bg-zinc-800">
         <Image
           width={144}
@@ -45,13 +45,13 @@ export const ProjectCard = ({
           target="__blank"
           className="group/link inline-flex items-start gap-1.5"
         >
-          <h3 className="text-base font-semibold tracking-tight text-zinc-900 sm:text-lg dark:text-zinc-50">
+          <h3 className="text-[15px] font-semibold tracking-tight text-zinc-900 sm:text-lg dark:text-zinc-50">
             {title}
           </h3>
           <HiOutlineExternalLink className="mt-1.5 h-4 w-4 shrink-0 text-zinc-400 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 dark:text-zinc-500" />
         </Link>
 
-        <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-[13px] leading-6 text-zinc-600 sm:text-sm dark:text-zinc-400">
           {visibleText}
           {isLong ? (
             <button
@@ -67,7 +67,7 @@ export const ProjectCard = ({
         </p>
 
         {skills?.length ? (
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4">
             {skills.map((val, inx) => (
               <span
                 key={"project-" + title + "-skill-" + inx}

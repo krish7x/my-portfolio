@@ -19,20 +19,20 @@ export const SectionHeading = ({
         transition: { duration: 0.45 },
       }}
       viewport={{ once: true, margin: "-80px" }}
-      className="flex flex-col gap-2"
+      className="flex flex-col gap-1.5 sm:gap-2"
     >
       <div className="flex items-center gap-3">
-        <span className="font-mono text-xs font-semibold tracking-[0.2em] text-blue-600 dark:text-cyan-400">
+        <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-blue-600 sm:text-xs dark:text-cyan-400">
           {index}
         </span>
         <span className="h-px flex-1 bg-gradient-to-r from-zinc-300 to-transparent dark:from-white/15" />
       </div>
-      <div className="flex flex-col gap-1.5">
-        <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+      <div className="flex flex-col gap-1 sm:gap-1.5">
+        <h2 className="text-[22px] font-semibold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-50">
           {title}
         </h2>
         {description ? (
-          <p className="max-w-xl text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+          <p className="max-w-xl text-[13px] leading-5 text-zinc-500 sm:text-sm sm:leading-6 dark:text-zinc-400">
             {description}
           </p>
         ) : null}

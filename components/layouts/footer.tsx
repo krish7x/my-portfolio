@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="mt-14 border-t border-zinc-200/70 pt-6 pb-8 dark:border-white/10">
+    <footer className="mt-10 border-t border-zinc-200/70 pt-6 pb-6 sm:mt-14 sm:pb-8 dark:border-white/10">
       <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
         <div className="flex items-center gap-3">
           {SOCIAL.map(({ Icon, link }, index) => (

@@ -22,9 +22,9 @@ export default function Home() {
   return (
     <>
       {/* Hero section */}
-      <section className="flex flex-col gap-5">
+      <section className="flex flex-col gap-4 sm:gap-5">
         <div className="flex items-start justify-between gap-6">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3 sm:gap-4">
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-3 py-1 text-xs font-medium text-zinc-600 shadow-sm dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-300">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -36,7 +36,7 @@ export default function Home() {
             <WavyText
               text="Hi, I am Krishnakumar Ganesh"
               replay={true}
-              className="flex-wrap text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50"
+              className="text-[26px] leading-[1.2] font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50"
               waveAnimation
             />
           </div>
@@ -78,11 +78,11 @@ export default function Home() {
       </section>
 
       {/* Body section */}
-      <div className="mt-10 flex flex-col gap-14">
+      <div className="mt-8 flex flex-col gap-10 sm:mt-10 sm:gap-14">
         {/* Work Experience */}
         <section
           id="experience"
-          className="flex flex-col gap-8"
+          className="flex flex-col gap-6 sm:gap-8"
         >
           <SectionHeading
             index="01"
@@ -105,13 +105,13 @@ export default function Home() {
         </section>
 
         {/* Education */}
-        <section className="flex flex-col gap-8">
+        <section className="flex flex-col gap-6 sm:gap-8">
           <SectionHeading
             index="02"
             title="Education"
             description="The academic foundations behind the code."
           />
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-5 sm:gap-6">
             {EDUCATION.map((val, inx) => (
               <MotionDiv
                 key={"education-card-" + inx}
@@ -124,13 +124,13 @@ export default function Home() {
         </section>
 
         {/* Projects */}
-        <section className="flex flex-col gap-8">
+        <section className="flex flex-col gap-6 sm:gap-8">
           <SectionHeading
             index="03"
             title="Projects"
             description="Things I have built for fun, learning and hackathons."
           />
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-5 sm:gap-6">
             {PROJECTS.map((val, inx) => (
               <MotionDiv
                 key={"projects-card-" + inx}
@@ -150,7 +150,7 @@ export default function Home() {
         </section>
 
         {/* Skills */}
-        <section className="flex flex-col gap-8">
+        <section className="flex flex-col gap-6 sm:gap-8">
           <SectionHeading
             index="04"
             title="Skills"
