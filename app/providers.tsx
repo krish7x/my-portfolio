@@ -1,9 +1,9 @@
 "use client";
 
-import { NextUIProvider } from "@nextui-org/system";
-import { ThemeProvider as NextThemesProvider } from "next-themes";
-import type { ThemeProviderProps } from "next-themes/dist/types";
-import { useRouter } from "next/navigation";
+import {
+  ThemeProvider as NextThemesProvider,
+  type ThemeProviderProps,
+} from "next-themes";
 import * as React from "react";
 
 export interface ProvidersProps {
@@ -11,17 +11,15 @@ export interface ProvidersProps {
   themeProps?: ThemeProviderProps;
 }
 
-export function ThemeProvider({ children }: ProvidersProps) {
-  const router = useRouter();
+export function ThemeProvider({ children, themeProps }: ProvidersProps) {
   return (
-    <NextUIProvider navigate={router.push}>
-      <NextThemesProvider
-        attribute="class"
-        defaultTheme="dark"
-        enableSystem
-      >
-        {children}
-      </NextThemesProvider>
-    </NextUIProvider>
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="dark"
+      enableSystem
+      {...themeProps}
+    >
+      {children}
+    </NextThemesProvider>
   );
 }

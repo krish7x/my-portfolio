@@ -3,150 +3,164 @@
 import WavyText from "@/components/animations/wavy-text";
 import { EducationCard } from "@/components/macros/education-card";
 import { ProjectCard } from "@/components/macros/project-card";
+import Social from "@/components/macros/social";
+import Skills from "@/components/macros/skills";
 import { WorkCard } from "@/components/macros/work-card";
+import { MotionDiv, SectionHeading } from "@/components/micros";
 import {
-  EducationCardDivider,
-  Heading,
-  MotionDiv,
-  WorkCardDivider,
-} from "@/components/micros";
-import { EDUCATION, PROJECTS, WORK_EXPERIENCE } from "@/contants";
-import { Skeleton } from "@nextui-org/react";
-import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-
-const Skills = dynamic(() => import("@/components/macros/skills"), {
-  ssr: false,
-});
-const Social = dynamic(() => import("@/components/macros/social"), {
-  ssr: false,
-});
+  EDUCATION,
+  EXPERIENCE_SUMMARY,
+  PROJECTS,
+  WORK_EXPERIENCE,
+} from "@/contants";
+import Image from "next/image";
+import { useState } from "react";
 
 export default function Home() {
   const [readMore, setReadMore] = useState<number[]>([]);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
 
   return (
     <>
       {/* Hero section */}
-      {isLoaded ? (
-        <WavyText
-          text="Hi, I am Krishna Kumar"
-          replay={true}
-          className="text-lg font-medium text-custom1 dark:text-custom4 md:text-xl"
-          waveAnimation
-        />
-      ) : (
-        <div className="flex flex-col gap-2">
-          <Skeleton className="h-2 w-3/4 rounded-lg md:w-1/2" />
-          <Skeleton className="h-2 w-3/4 rounded-lg md:w-1/2" />
-        </div>
-      )}
+      <section className="flex flex-col gap-5">
+        <div className="flex items-start justify-between gap-6">
+          <div className="flex flex-col gap-4">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-zinc-200/80 bg-white px-3 py-1 text-xs font-medium text-zinc-600 shadow-sm dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              {EXPERIENCE_SUMMARY.location}
+            </div>
 
-      <h2 className="mt-4 text-medium leading-[calc(26px)] text-slate-600 dark:text-custom3">
-        A caffeine-powered{" "}
-        <span className="font-medium text-custom1 dark:text-custom4">
-          software engineer
-        </span>{" "}
-        with{" "}
-        <span className="font-medium text-custom1 dark:text-custom4">
-          4+ years
-        </span>{" "}
-        of experience working in product companies across{" "}
-        <span className="font-medium text-custom1 dark:text-custom4">
-          banking, travel, and e-commerce
-        </span>{" "}
-        domains. I love solving real-world problems with clean, simple and
-        optimized solution. When I'm not coding, you’ll catch me sipping coffee,
-        binge-watching{" "}
-        <span className="font-medium italic">
-          "Mr. Robot or Silicon Valley"
-        </span>
-        , and dreaming up the next big thing.
-      </h2>
+            <WavyText
+              text="Hi, I am Krishnakumar Ganesh"
+              replay={true}
+              className="flex-wrap text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50"
+              waveAnimation
+            />
+          </div>
 
-      {/* Body section */}
-      <div className="mt-8 flex max-w-full flex-col gap-12 overflow-hidden scrollbar-hide">
-        {/* Work Experience */}
-        <div className="flex flex-col gap-8">
-          <Heading text="Work Experience 💼" />
-          <div>
-            {WORK_EXPERIENCE.map((val, inx, self) => (
-              <MotionDiv
-                key={"work-experience-card-" + inx}
-                index={inx}
-              >
-                <WorkCard {...val} />
-                {self.length > 1 && self.length - 1 !== inx && (
-                  <WorkCardDivider />
-                )}
-                {inx !== 0 && (
-                  <p className="absolute -top-11 text-[calc(13px)] text-custom6 vertical-lr dark:font-medium">
-                    {val.peroid}
-                  </p>
-                )}
-              </MotionDiv>
-            ))}
+          <div className="relative hidden shrink-0 sm:block">
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 opacity-20 blur-lg" />
+            <Image
+              src="/avatar.jpg"
+              alt="Krishnakumar Ganesh"
+              width={104}
+              height={104}
+              priority
+              className="relative h-24 w-24 rounded-2xl border border-zinc-200 object-cover shadow-lg dark:border-white/10"
+            />
           </div>
         </div>
 
+        <p className="max-w-2xl text-[15px] leading-7 text-zinc-600 sm:text-base dark:text-zinc-400">
+          A caffeine-powered{" "}
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+            software engineer
+          </span>{" "}
+          with{" "}
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+            {EXPERIENCE_SUMMARY.yearsOfExperience} years
+          </span>{" "}
+          of experience working in product companies across{" "}
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+            banking, fintech, travel, and e-commerce
+          </span>{" "}
+          domains. I love solving real-world problems with clean, simple and
+          optimized solutions. When I&apos;m not coding, you&apos;ll catch me
+          sipping coffee, binge-watching{" "}
+          <span className="font-medium text-zinc-800 italic dark:text-zinc-200">
+            &quot;Mr. Robot or Silicon Valley&quot;
+          </span>
+          , and dreaming up the next big thing.
+        </p>
+      </section>
+
+      {/* Body section */}
+      <div className="mt-10 flex flex-col gap-14">
+        {/* Work Experience */}
+        <section
+          id="experience"
+          className="flex flex-col gap-8"
+        >
+          <SectionHeading
+            index="01"
+            title="Experience"
+            description="A timeline of roles across banking, fintech, travel and e-commerce."
+          />
+          <div className="flex flex-col">
+            {WORK_EXPERIENCE.map((val, inx) => (
+              <MotionDiv
+                key={"work-experience-card-" + val.company + inx}
+                index={inx}
+              >
+                <WorkCard
+                  {...val}
+                  isLast={inx === WORK_EXPERIENCE.length - 1}
+                />
+              </MotionDiv>
+            ))}
+          </div>
+        </section>
+
         {/* Education */}
-        <div className="flex flex-col gap-8">
-          <Heading text="Education 🎓" />
-          <div className="flex flex-col gap-12">
-            {EDUCATION.map((val, inx, self) => (
+        <section className="flex flex-col gap-8">
+          <SectionHeading
+            index="02"
+            title="Education"
+            description="The academic foundations behind the code."
+          />
+          <div className="flex flex-col gap-6">
+            {EDUCATION.map((val, inx) => (
               <MotionDiv
                 key={"education-card-" + inx}
                 index={inx}
               >
-                <div
-                  className={`relative flex ${
-                    inx % 2 !== 0 ? "justify-end" : "justify-normal"
-                  }`}
-                >
-                  <EducationCard {...val} />
-                  {self.length > 1 && self.length - 1 !== inx && (
-                    <EducationCardDivider />
-                  )}
-                </div>
+                <EducationCard {...val} />
               </MotionDiv>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Projects */}
-        <div className="flex flex-col gap-6">
-          <Heading text="Projects 📋" />
-          {PROJECTS.map((val, inx) => (
-            <MotionDiv
-              key={"projects-card-" + inx}
-              index={inx}
-            >
-              <ProjectCard
-                {...val}
-                onReadMore={() => setReadMore([...readMore, inx])}
-                onReadLess={() =>
-                  setReadMore(readMore.filter(val => val !== inx))
-                }
-                showFullDescription={readMore.includes(inx)}
-              />
-            </MotionDiv>
-          ))}
-        </div>
+        <section className="flex flex-col gap-8">
+          <SectionHeading
+            index="03"
+            title="Projects"
+            description="Things I have built for fun, learning and hackathons."
+          />
+          <div className="flex flex-col gap-6">
+            {PROJECTS.map((val, inx) => (
+              <MotionDiv
+                key={"projects-card-" + inx}
+                index={inx}
+              >
+                <ProjectCard
+                  {...val}
+                  onReadMore={() => setReadMore([...readMore, inx])}
+                  onReadLess={() =>
+                    setReadMore(readMore.filter(item => item !== inx))
+                  }
+                  showFullDescription={readMore.includes(inx)}
+                />
+              </MotionDiv>
+            ))}
+          </div>
+        </section>
 
         {/* Skills */}
-        <div className="flex flex-col gap-6">
-          <Heading text="Skills 🚀" />
+        <section className="flex flex-col gap-8">
+          <SectionHeading
+            index="04"
+            title="Skills"
+            description="Tools and technologies I reach for while building products."
+          />
           <Skills />
-        </div>
-
-        {/* Desktop social */}
-        <Social />
+        </section>
       </div>
+
+      <Social />
     </>
   );
 }

@@ -9,8 +9,8 @@ import "./globals.css";
 import { ThemeProvider } from "./providers";
 
 export const metadata = {
-  title: "Krishna Kumar",
-  description: "Welcome to Krishnakumar's portfolio",
+  title: "Krishnakumar Ganesh",
+  description: "Welcome to Krishnakumar Ganesh's portfolio",
   keywords:
     "software engineer, portfolio, software developer, frontend developer krish7x Krishnakumar,Krishnakumar ganesh",
 };
@@ -21,7 +21,10 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      suppressHydrationWarning
+    >
       <head>
         <link
           rel="icon"
@@ -31,15 +34,19 @@ export default function RootLayout({ children }: RootLayoutProps) {
         ></link>
       </head>
       <body
-        className={`bg-white text-slate-900 antialiased dark:bg-slate-900 dark:text-slate-50 ${inter.className}`}
+        className={`bg-white text-zinc-900 antialiased selection:bg-blue-200/60 dark:bg-zinc-950 dark:text-zinc-50 ${inter.className}`}
       >
         <ThemeProvider>
-          <div className="mdpy-10 mx-auto max-w-2xl px-4 pt-6">
+          <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[600px] overflow-hidden">
+            <div className="bg-grid absolute inset-0" />
+            <div className="absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px] dark:bg-cyan-500/10" />
+          </div>
+          <div className="mx-auto min-h-screen w-full max-w-3xl px-4 sm:px-6">
             <DefaultLayout>
               <Header />
               <main>{children}</main>
+              <Footer />
             </DefaultLayout>
-            <Footer />
             <Analytics />
           </div>
           <ScrollTop />

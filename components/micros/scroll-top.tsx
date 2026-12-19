@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@nextui-org/react";
 import { useEffect, useState } from "react";
 import { BiChevronUp } from "react-icons/bi";
 
@@ -9,11 +8,7 @@ export function ScrollTop() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setShow(true);
-      } else {
-        setShow(false);
-      }
+      setShow(window.scrollY > 200);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -32,19 +27,12 @@ export function ScrollTop() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-30 md:right-40">
-      <Button
-        size="lg"
-        isIconOnly
-        aria-label="Scroll to top"
-        onClick={scrollToTop}
-        className="bg-blue-600 dark:bg-primary"
-      >
-        <BiChevronUp
-          size={24}
-          className="fill-white"
-        />
-      </Button>
-    </div>
+    <button
+      onClick={scrollToTop}
+      aria-label="Scroll to top"
+      className="fixed right-5 bottom-5 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-lg transition-all hover:-translate-y-0.5 hover:border-zinc-300 md:right-8 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-white/20"
+    >
+      <BiChevronUp size={22} />
+    </button>
   );
 }

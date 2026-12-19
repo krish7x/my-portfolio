@@ -1,4 +1,3 @@
-import { Chip } from "@nextui-org/react";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import { HiOutlineExternalLink } from "react-icons/hi";
@@ -22,81 +21,64 @@ export const ProjectCard = ({
   onReadMore: () => void;
   onReadLess: () => void;
 }) => {
+  const isLong = description.length > 160;
+  const visibleText = showFullDescription
+    ? description
+    : description.slice(0, 160);
+
   return (
-    <div className="dark:lg:-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] group/item flex w-full gap-6 rounded-xl bg-white py-4 transition dark:border-white/10 dark:bg-slate-900 max-sm:flex-col md:border md:p-6 md:light:shadow-xl lg:hover:border-blue-500 lg:hover:bg-custom7 lg:hover:drop-shadow-lg dark:lg:hover:border-primary dark:lg:hover:bg-gray-900">
-      <Image
-        width={112}
-        height={64}
-        alt="survey application"
-        className="h-16 w-28 rounded-md border transition-all dark:border-white/10 max-sm:h-full max-sm:w-1/2 md:group-hover/item:scale-110"
-        src={src}
-        priority
-      />
+    <div className="group relative flex flex-col gap-5 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-sm transition-all hover:border-blue-200 hover:shadow-lg sm:flex-row sm:p-6 dark:border-white/10 dark:bg-zinc-900/60 dark:hover:border-cyan-400/30">
+      <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-xl border border-zinc-200/70 bg-zinc-100 sm:h-24 sm:w-36 dark:border-white/10 dark:bg-zinc-800">
+        <Image
+          width={144}
+          height={96}
+          alt={`${title} preview`}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          src={src}
+          priority
+        />
+      </div>
 
-      <Link
-        href={link}
-        target="__blank"
-      >
-        <h2 className="relative text-[calc(15px)] font-medium text-cyan-950 dark:text-custom4 md:text-base">
-          {title}
-          <span className="absolute bottom-[calc(2px)] ml-1 inline-block">
-            <HiOutlineExternalLink
-              width={24}
-              height={16}
-              opacity={0.7}
-              className="ml-[calc(2px)] inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-focus-visible/item:-translate-y-1 group-focus-visible/item:translate-x-1 motion-reduce:transition-none md:group-hover/item:-translate-y-1 md:group-hover/item:translate-x-1"
-            />
-          </span>
-        </h2>
+      <div className="min-w-0 flex-1">
+        <Link
+          href={link}
+          target="__blank"
+          className="group/link inline-flex items-start gap-1.5"
+        >
+          <h3 className="text-base font-semibold tracking-tight text-zinc-900 sm:text-lg dark:text-zinc-50">
+            {title}
+          </h3>
+          <HiOutlineExternalLink className="mt-1.5 h-4 w-4 shrink-0 text-zinc-400 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 dark:text-zinc-500" />
+        </Link>
 
-        {showFullDescription ? (
-          <p className="mt-2 inline-block text-[calc(13px)] text-sm font-medium !leading-6 text-slate-600 dark:text-custom3">
-            {description}
-            {description.length > 160 ? (
+        <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+          {visibleText}
+          {isLong ? (
+            <button
+              type="button"
+              className="ml-1.5 font-semibold text-blue-600 hover:underline dark:text-cyan-400"
+              onClick={() =>
+                showFullDescription ? onReadLess() : onReadMore()
+              }
+            >
+              {showFullDescription ? "read less" : "...read more"}
+            </button>
+          ) : null}
+        </p>
+
+        {skills?.length ? (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {skills.map((val, inx) => (
               <span
-                className="ml-2 cursor-pointer font-semibold text-cyan-950 dark:text-custom4"
-                onClick={e => {
-                  e.preventDefault();
-                  onReadLess();
-                }}
-              >
-                read less
-              </span>
-            ) : null}
-          </p>
-        ) : (
-          <p className="mt-2 inline-block text-[calc(13px)] text-sm font-medium !leading-6 text-slate-600 dark:text-custom3">
-            {description.slice(0, 160)}
-            {description.length > 160 ? (
-              <span
-                className="ml-[calc(2px)] cursor-pointer font-semibold text-cyan-950 dark:text-custom4"
-                onClick={e => {
-                  e.preventDefault();
-                  onReadMore();
-                }}
-              >
-                ...read more
-              </span>
-            ) : null}
-          </p>
-        )}
-        <div className="mt-4 flex flex-wrap gap-2">
-          {skills?.map((val, inx) => (
-            <div key={"project-" + title + "-skill-" + inx}>
-              <Chip
-                size="sm"
-                classNames={{
-                  base: "!px-2 !py-1 bg-custom7 py-4 px-2 dark:bg-teal-400/10 flex border dark:border-white/10 md:group-hover/item:bg-white md:dark:group-hover/item:bg-teal-400/10",
-                  content:
-                    "font-medium text-xs text-cyan-950 dark:text-teal-300",
-                }}
+                key={"project-" + title + "-skill-" + inx}
+                className="rounded-md border border-zinc-200/80 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300"
               >
                 {val}
-              </Chip>
-            </div>
-          ))}
-        </div>
-      </Link>
+              </span>
+            ))}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 };

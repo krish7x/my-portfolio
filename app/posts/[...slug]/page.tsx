@@ -1,31 +1,22 @@
 import { Mdx } from "@/components/layouts/mdx-components";
-import { allPosts } from "contentlayer/generated";
+import { getAllPosts, getPostBySlug } from "@/lib/posts";
+import { format } from "date-fns";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { IoMdArrowBack } from "react-icons/io";
+import { HiArrowLeft } from "react-icons/hi";
 
 interface PostProps {
-  params: {
+  params: Promise<{
     slug: string[];
-  };
-}
-
-async function getPostFromParams(params: PostProps["params"]) {
-  const slug = params?.slug?.join("/");
-  const post = allPosts.find(post => post.slugAsParams === slug);
-
-  if (!post) {
-    null;
-  }
-
-  return post;
+  }>;
 }
 
 export async function generateMetadata({
   params,
 }: PostProps): Promise<Metadata> {
-  const post = await getPostFromParams(params);
+  const { slug } = await params;
+  const post = getPostBySlug(slug.join("/"));
 
   if (!post) {
     return {};
@@ -37,39 +28,48 @@ export async function generateMetadata({
   };
 }
 
-export async function generateStaticParams(): Promise<PostProps["params"][]> {
-  return allPosts.map(post => ({
+export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
+  return getAllPosts().map(post => ({
     slug: post.slugAsParams.split("/"),
   }));
 }
 
 export default async function PostPage({ params }: PostProps) {
-  const post = await getPostFromParams(params);
+  const { slug } = await params;
+  const post = getPostBySlug(slug.join("/"));
 
   if (!post) {
     notFound();
   }
 
   return (
-    <>
+    <div className="pb-4">
       <Link
         href="/posts"
-        className="flex items-center gap-1 pb-6 pt-2 font-medium text-cyan-950 outline-none dark:text-custom4"
+        className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-white/20 dark:hover:bg-zinc-900"
       >
-        <IoMdArrowBack size={20} />
-        <p>Back to posts</p>
+        <HiArrowLeft className="h-4 w-4" />
+        Back to posts
       </Link>
-      <article className="prose pb-4 dark:prose-invert">
-        <h1 className="mb-2">{post.title}</h1>
-        {post.description && (
-          <p className="mt-4 text-xl text-slate-700 dark:text-slate-200">
-            {post.description}
-          </p>
-        )}
-        <hr className="my-4" />
 
-        <Mdx code={post.body.code} />
+      <article className="prose mt-8 max-w-none dark:prose-invert prose-headings:tracking-tight prose-a:text-blue-600 dark:prose-a:text-cyan-400">
+        <div className="not-prose mb-8 flex flex-col gap-3">
+          <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+            {format(new Date(post.date), "dd MMM yyyy")} · {post.minutesRead}
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
+            {post.title}
+          </h1>
+          {post.description && (
+            <p className="text-base leading-7 text-zinc-600 sm:text-lg dark:text-zinc-400">
+              {post.description}
+            </p>
+          )}
+          <hr className="mt-2 border-zinc-200 dark:border-white/10" />
+        </div>
+
+        <Mdx code={post.content} />
       </article>
-    </>
+    </div>
   );
 }

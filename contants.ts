@@ -26,58 +26,127 @@ export const ROUTES = [
   },
 ];
 
+export const EXPERIENCE_SUMMARY = {
+  yearsOfExperience: "5+",
+  industries: ["Banking", "Fintech", "Travel", "E-commerce"],
+  location: "Chennai, India",
+};
+
 export const WORK_EXPERIENCE = [
   {
-    yrsOfExp: "2025 - Present",
-    company: "Caratlane Trading Pvt Ltd",
-    role: "Senior Software Engineer I",
-    location: "Chennai, Tamil Nadu",
-    link: "https://www.caratlane.com",
+    company: "MX",
+    monogram: "MX",
+    link: "https://www.mx.com",
+    location: "Chennai, Tamil Nadu, India",
+    workMode: "Hybrid",
+    duration: "4 mos",
+    current: true,
+    highlight: "Forward Deployed Engineering (FDE)",
+    roles: [
+      {
+        role: "Senior Software Engineer I",
+        employmentType: "Full-time",
+        period: "Sep 2026 – Present",
+        duration: "4 mos",
+        current: true,
+      },
+    ],
   },
   {
-    yrsOfExp: "2023 - 2025",
-    company: "Caratlane Trading Pvt Ltd",
-    role: "Software Engineer II",
-    location: "Chennai, Tamil Nadu",
+    company: "CaratLane - A TATA Product",
+    monogram: "CL",
     link: "https://www.caratlane.com",
-    peroid: "1 yr 10 mo",
+    location: "Chennai, Tamil Nadu, India",
+    workMode: "On-site",
+    duration: "3 yrs 3 mos",
+    roles: [
+      {
+        role: "Senior Software Engineer I",
+        employmentType: "Full-time",
+        period: "Apr 2025 – Sep 2026",
+        duration: "1 yr 6 mos",
+        skills: ["Google Apps Script", "Gatling", "AI Tooling", "CI/CD"],
+      },
+      {
+        role: "Software Engineer II",
+        employmentType: "Full-time",
+        period: "Jul 2023 – Apr 2025",
+        duration: "1 yr 10 mos",
+        skills: ["Apache Kafka", "Ruby on Rails", "MySQL"],
+      },
+    ],
   },
   {
-    yrsOfExp: "2021 - 2023",
     company: "Pickyourtrail",
-    role: "SDE I",
-    location: "Chennai, Tamil Nadu",
+    monogram: "PY",
     link: "https://www.pickyourtrail.com",
-    peroid: "2 yrs",
+    location: "Chennai, Tamil Nadu, India",
+    workMode: "On-site",
+    duration: "2 yrs",
+    roles: [
+      {
+        role: "SDE I",
+        employmentType: "Full-time",
+        period: "Aug 2021 – Jul 2023",
+        duration: "2 yrs",
+        skills: ["React Native", "TypeScript"],
+      },
+    ],
   },
   {
-    yrsOfExp: "2021",
     company: "Clayfin",
-    role: "Software Trainee",
-    location: "Chennai, Tamil Nadu",
+    monogram: "CF",
     link: "https://www.clayfin.com/",
-    peroid: "6 mo",
+    location: "Chennai, Tamil Nadu, India",
+    workMode: "Hybrid",
+    duration: "8 mos",
+    roles: [
+      {
+        role: "Software Intern",
+        employmentType: "Internship",
+        period: "Jan 2021 – Aug 2021",
+        duration: "8 mos",
+        skills: [
+          "Core Java",
+          "Spring Boot",
+          "Spring MVC",
+          "Apache Camel",
+          "SQL",
+        ],
+      },
+    ],
   },
 ];
 
 export const EDUCATION = [
   {
-    yrsOfStudies: "2019 - 2021",
-    designation: "Master of Computer Applications (M.C.A)",
-    institueName: "Dwaraka Doss Goverdhan Doss Vaishnav College",
+    institutionName: "Dwaraka Doss Goverdhan Doss Vaishnav College",
     location: "Chennai, Tamil Nadu",
+    period: "2016 – 2021",
+    degrees: [
+      {
+        yrsOfStudies: "2019 – 2021",
+        designation: "Master of Computer Applications (M.C.A)",
+        level: "Postgraduate",
+      },
+      {
+        yrsOfStudies: "2016 – 2019",
+        designation: "Bachelor of Computer Applications (B.C.A)",
+        level: "Undergraduate",
+      },
+    ],
   },
   {
-    yrsOfStudies: "2016 - 2019",
-    designation: "Bachelor of Computer Applications (B.C.A)",
-    institueName: "Dwaraka Doss Goverdhan Doss Vaishnav College",
+    institutionName: "St. Thomas Matriculation & Hr. Sec. School",
     location: "Chennai, Tamil Nadu",
-  },
-  {
-    yrsOfStudies: "2016",
-    designation: "Higher Secondary",
-    institueName: "St.Thomas Matriculation & Hr.sec school",
-    location: "Chennai, Tamil Nadu",
+    period: "2016",
+    degrees: [
+      {
+        yrsOfStudies: "2016",
+        designation: "Higher Secondary",
+        level: "Schooling",
+      },
+    ],
   },
 ];
 
@@ -266,12 +335,6 @@ export const PROJECTS = [
     link: "https://github.com/krish7x/my-portfolio",
     description:
       "This is my personal portfolio, built using Next.js and Tailwind CSS. All components are custom-built, and the domain was purchased from GoDaddy and hosted on Vercel. Thanks to Vercel for seamless hosting and deployment services. You can check out the full code for this website on my GitHub. Exciting things are coming ahead!",
-    skills: [
-      "Typescript",
-      "NextJS",
-      "Framer Motion",
-      "Next UI",
-      "Contentlayer",
-    ],
+    skills: ["Typescript", "NextJS", "Framer Motion", "Tailwind CSS"],
   },
 ];
