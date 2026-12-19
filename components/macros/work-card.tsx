@@ -1,3 +1,4 @@
+import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import { HiOutlineExternalLink } from "react-icons/hi";
 
@@ -12,7 +13,7 @@ type Role = {
 
 export const WorkCard = ({
   company,
-  monogram,
+  logo,
   link,
   location,
   workMode,
@@ -23,7 +24,7 @@ export const WorkCard = ({
   isLast = false,
 }: {
   company: string;
-  monogram: string;
+  logo: StaticImageData;
   link: string;
   location: string;
   workMode: string;
@@ -58,8 +59,14 @@ export const WorkCard = ({
       <article className="group rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-sm transition-all hover:border-blue-200 hover:shadow-md sm:p-6 dark:border-white/10 dark:bg-zinc-900/60 dark:hover:border-cyan-400/30 dark:hover:bg-zinc-900">
         {/* Company header */}
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-200/80 bg-zinc-50 font-mono text-[11px] font-bold text-zinc-700 sm:h-10 sm:w-10 sm:text-xs dark:border-white/10 dark:bg-white/5 dark:text-zinc-200">
-            {monogram}
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-200/80 bg-white sm:h-10 sm:w-10 dark:border-white/10">
+            <Image
+              src={logo}
+              alt={`${company} logo`}
+              width={40}
+              height={40}
+              className="h-full w-full object-cover"
+            />
           </span>
 
           <div className="min-w-0 flex-1">
@@ -73,12 +80,10 @@ export const WorkCard = ({
                 <HiOutlineExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 dark:text-zinc-500" />
               </Link>
 
-              <div className="hidden shrink-0 flex-col items-end gap-1.5 sm:flex">
-                {isMultiRole ? (
-                  <span className="rounded-full bg-zinc-100 px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap text-zinc-600 dark:bg-white/5 dark:text-zinc-400">
-                    {duration}
-                  </span>
-                ) : null}
+              <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
+                <span className="rounded-full bg-zinc-100 px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap text-zinc-600 dark:bg-white/5 dark:text-zinc-400">
+                  {duration}
+                </span>
                 {current ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-300">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -92,21 +97,17 @@ export const WorkCard = ({
               {location} · {workMode}
             </p>
 
-            {isMultiRole || current ? (
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:hidden">
-                {isMultiRole ? (
-                  <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap text-zinc-600 dark:bg-white/5 dark:text-zinc-400">
-                    {duration}
-                  </span>
-                ) : null}
-                {current ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    Present
-                  </span>
-                ) : null}
-              </div>
-            ) : null}
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:hidden">
+              <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap text-zinc-600 dark:bg-white/5 dark:text-zinc-400">
+                {duration}
+              </span>
+              {current ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  Present
+                </span>
+              ) : null}
+            </div>
           </div>
         </div>
 
@@ -148,9 +149,6 @@ export const WorkCard = ({
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <span className="font-mono text-[11px] font-medium text-zinc-500 sm:text-xs dark:text-zinc-400">
                     {item.period}
-                  </span>
-                  <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-zinc-600 dark:bg-white/5 dark:text-zinc-400">
-                    {item.duration}
                   </span>
                   {item.current && !current ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-300">

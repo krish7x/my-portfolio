@@ -7,8 +7,8 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="mt-10 border-t border-zinc-200/70 pt-6 pb-6 sm:mt-14 sm:pb-8 dark:border-white/10">
-      <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col items-center gap-4">
+        <div className="flex items-center gap-3 sm:hidden">
           {SOCIAL.map(({ Icon, link }, index) => (
             <Link
               key={"social-links-" + index}
@@ -22,7 +22,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
+        <p className="text-center text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
           Made with ❤️ by{" "}
           <span
             className={`font-semibold text-zinc-800 dark:text-zinc-200 ${pacifico.className}`}

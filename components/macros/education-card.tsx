@@ -9,12 +9,10 @@ type Degree = {
 export const EducationCard = ({
   institutionName,
   location,
-  period,
   degrees,
 }: {
   institutionName: string;
   location: string;
-  period: string;
   degrees: Degree[];
 }) => (
   <div className="flex w-full flex-col gap-4 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-sm transition-all hover:border-blue-200 hover:shadow-md sm:gap-5 sm:p-6 dark:border-white/10 dark:bg-zinc-900/60 dark:hover:border-cyan-400/30">
@@ -30,11 +28,6 @@ export const EducationCard = ({
           <p className="text-xs text-zinc-500 dark:text-zinc-400">{location}</p>
         </div>
       </div>
-      {degrees.length > 1 ? (
-        <span className="hidden shrink-0 rounded-full bg-zinc-100 px-2.5 py-1 font-mono text-[11px] font-medium whitespace-nowrap text-zinc-600 sm:inline-flex dark:bg-white/5 dark:text-zinc-400">
-          {period}
-        </span>
-      ) : null}
     </div>
 
     <div

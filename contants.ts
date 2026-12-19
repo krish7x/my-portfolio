@@ -1,5 +1,8 @@
 import kafka from "@/public/kafka-retrier.png";
-import portfolio from "@/public/portfolio.png";
+import mxLogo from "@/public/logos/mx.png";
+import caratlaneLogo from "@/public/logos/caratlane.png";
+import pickyourtrailLogo from "@/public/logos/pickyourtrail.png";
+import clayfinLogo from "@/public/logos/clayfin.png";
 import survey from "@/public/survey.png";
 import {
   FaFacebook,
@@ -35,7 +38,7 @@ export const EXPERIENCE_SUMMARY = {
 export const WORK_EXPERIENCE = [
   {
     company: "MX",
-    monogram: "MX",
+    logo: mxLogo,
     link: "https://www.mx.com",
     location: "Chennai, Tamil Nadu, India",
     workMode: "Hybrid",
@@ -54,7 +57,7 @@ export const WORK_EXPERIENCE = [
   },
   {
     company: "CaratLane - A TATA Product",
-    monogram: "CL",
+    logo: caratlaneLogo,
     link: "https://www.caratlane.com",
     location: "Chennai, Tamil Nadu, India",
     workMode: "On-site",
@@ -65,20 +68,18 @@ export const WORK_EXPERIENCE = [
         employmentType: "Full-time",
         period: "Apr 2025 – Sep 2026",
         duration: "1 yr 6 mos",
-        skills: ["Google Apps Script", "Gatling", "AI Tooling", "CI/CD"],
       },
       {
         role: "Software Engineer II",
         employmentType: "Full-time",
         period: "Jul 2023 – Apr 2025",
         duration: "1 yr 10 mos",
-        skills: ["Apache Kafka", "Ruby on Rails", "MySQL"],
       },
     ],
   },
   {
     company: "Pickyourtrail",
-    monogram: "PY",
+    logo: pickyourtrailLogo,
     link: "https://www.pickyourtrail.com",
     location: "Chennai, Tamil Nadu, India",
     workMode: "On-site",
@@ -89,13 +90,12 @@ export const WORK_EXPERIENCE = [
         employmentType: "Full-time",
         period: "Aug 2021 – Jul 2023",
         duration: "2 yrs",
-        skills: ["React Native", "TypeScript"],
       },
     ],
   },
   {
     company: "Clayfin",
-    monogram: "CF",
+    logo: clayfinLogo,
     link: "https://www.clayfin.com/",
     location: "Chennai, Tamil Nadu, India",
     workMode: "Hybrid",
@@ -106,13 +106,6 @@ export const WORK_EXPERIENCE = [
         employmentType: "Internship",
         period: "Jan 2021 – Aug 2021",
         duration: "8 mos",
-        skills: [
-          "Core Java",
-          "Spring Boot",
-          "Spring MVC",
-          "Apache Camel",
-          "SQL",
-        ],
       },
     ],
   },
@@ -122,7 +115,6 @@ export const EDUCATION = [
   {
     institutionName: "Dwaraka Doss Goverdhan Doss Vaishnav College",
     location: "Chennai, Tamil Nadu",
-    period: "2016 – 2021",
     degrees: [
       {
         yrsOfStudies: "2019 – 2021",
@@ -139,7 +131,6 @@ export const EDUCATION = [
   {
     institutionName: "St. Thomas Matriculation & Hr. Sec. School",
     location: "Chennai, Tamil Nadu",
-    period: "2016",
     degrees: [
       {
         yrsOfStudies: "2016",
@@ -328,13 +319,5 @@ export const PROJECTS = [
     description:
       "Kafka Retrier is a Node.js package that simplifies Kafka message retries and dead-letter-queue (DLQ) handling. Easily integrated with KafkaJS, it provides immediate and delayed retry mechanisms and supports custom logic for each. The package also includes a DLQ mechanism for unprocessable messages. Quick to install via npm, Kafka Retrier enhances the reliability of your Kafka message processing workflows.",
     skills: ["Typescript", "KafkaJS", "Tsup"],
-  },
-  {
-    title: "My Portfolio",
-    src: portfolio,
-    link: "https://github.com/krish7x/my-portfolio",
-    description:
-      "This is my personal portfolio, built using Next.js and Tailwind CSS. All components are custom-built, and the domain was purchased from GoDaddy and hosted on Vercel. Thanks to Vercel for seamless hosting and deployment services. You can check out the full code for this website on my GitHub. Exciting things are coming ahead!",
-    skills: ["Typescript", "NextJS", "Framer Motion", "Tailwind CSS"],
   },
 ];
