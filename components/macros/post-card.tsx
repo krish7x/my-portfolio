@@ -25,7 +25,7 @@ export const PostCard = ({
           {pubslishedData} · {readDuration}
         </p>
       </div>
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition-all group-hover:border-blue-500 group-hover:bg-blue-600 group-hover:text-white dark:border-white/10 dark:text-zinc-400 dark:group-hover:border-cyan-400 dark:group-hover:bg-cyan-400 dark:group-hover:text-zinc-900">
+      <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition-all group-hover:border-blue-500 group-hover:bg-blue-600 group-hover:text-white sm:flex dark:border-white/10 dark:text-zinc-400 dark:group-hover:border-cyan-400 dark:group-hover:bg-cyan-400 dark:group-hover:text-zinc-900">
         <HiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
       </span>
     </article>

@@ -79,7 +79,9 @@ const WavyText: FC<Props> = ({
               variants={child}
               className="ml-1.5 inline-block"
             >
-              👋
+              <span className="inline-block animate-wave motion-reduce:animate-none">
+                👋
+              </span>
             </motion.span>
           ) : null}
         </span>
