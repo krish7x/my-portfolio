@@ -1,13 +1,13 @@
-import { Inter, Pacifico } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
-export const inter = Inter({
-  subsets: ["latin", "greek"],
-  variable: "--font-inter",
+export const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
   display: "swap",
 });
 
-export const pacifico = Pacifico({
+export const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-pacifico",
-  weight: "400",
+  variable: "--font-geist-mono",
+  display: "swap",
 });

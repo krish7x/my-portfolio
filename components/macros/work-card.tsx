@@ -1,3 +1,4 @@
+import { format } from "date-fns";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import { HiOutlineExternalLink } from "react-icons/hi";
@@ -5,10 +6,35 @@ import { HiOutlineExternalLink } from "react-icons/hi";
 type Role = {
   role: string;
   employmentType: string;
-  period: string;
-  duration: string;
+  start: string;
+  end?: string;
   current?: boolean;
-  skills?: string[];
+};
+
+const parseMonth = (value: string) => {
+  const [year, month] = value.split("-").map(Number);
+  return new Date(year, month - 1, 1);
+};
+
+const formatMonth = (value: string) => format(parseMonth(value), "MMM yyyy");
+
+const monthsBetween = (start: string, end?: string) => {
+  const startDate = parseMonth(start);
+  const endDate = end ? parseMonth(end) : new Date();
+  const months =
+    (endDate.getFullYear() - startDate.getFullYear()) * 12 +
+    (endDate.getMonth() - startDate.getMonth()) +
+    1;
+  return Math.max(1, months);
+};
+
+const formatDuration = (months: number) => {
+  const years = Math.floor(months / 12);
+  const remaining = months % 12;
+  const parts: string[] = [];
+  if (years) parts.push(`${years} ${years === 1 ? "yr" : "yrs"}`);
+  if (remaining) parts.push(`${remaining} ${remaining === 1 ? "mo" : "mos"}`);
+  return parts.join(" ") || "1 mo";
 };
 
 export const WorkCard = ({
@@ -17,7 +43,6 @@ export const WorkCard = ({
   link,
   location,
   workMode,
-  duration,
   current = false,
   highlight,
   roles,
@@ -28,13 +53,25 @@ export const WorkCard = ({
   link: string;
   location: string;
   workMode: string;
-  duration: string;
   current?: boolean;
   highlight?: string;
   roles: Role[];
   isLast?: boolean;
 }) => {
   const isMultiRole = roles.length > 1;
+  const earliestStart = roles.reduce(
+    (earliest, role) => (role.start < earliest ? role.start : earliest),
+    roles[0].start,
+  );
+  const latestEnd = roles.some(role => !role.end)
+    ? undefined
+    : roles.reduce(
+        (latest, role) => (role.end && role.end > latest ? role.end : latest),
+        roles[0].end!,
+      );
+  const duration = formatDuration(monthsBetween(earliestStart, latestEnd));
+  const periodOf = (role: Role) =>
+    `${formatMonth(role.start)} – ${role.end ? formatMonth(role.end) : "Present"}`;
 
   return (
     <div className={`relative pl-7 sm:pl-10 ${isLast ? "" : "pb-5 sm:pb-6"}`}>
@@ -148,7 +185,7 @@ export const WorkCard = ({
                 </h3>
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <span className="font-mono text-[11px] font-medium text-zinc-500 sm:text-xs dark:text-zinc-400">
-                    {item.period}
+                    {periodOf(item)}
                   </span>
                   {item.current && !current ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-300">
@@ -169,14 +206,6 @@ export const WorkCard = ({
                 >
                   {item.employmentType}
                 </span>
-                {item.skills?.map(skill => (
-                  <span
-                    key={company + item.role + skill}
-                    className="rounded-md border border-zinc-200/80 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300"
-                  >
-                    {skill}
-                  </span>
-                ))}
               </div>
             </div>
           ))}

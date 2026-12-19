@@ -1,6 +1,5 @@
 "use client";
 
-import { pacifico } from "@/app/fonts";
 import { SOCIAL } from "@/contants";
 import Link from "next/link";
 
@@ -24,9 +23,7 @@ export default function Footer() {
 
         <p className="text-center text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
           Made with ❤️ by{" "}
-          <span
-            className={`font-semibold text-zinc-800 dark:text-zinc-200 ${pacifico.className}`}
-          >
+          <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text font-semibold tracking-tight text-transparent dark:from-blue-400 dark:to-cyan-300">
             Krish
           </span>
         </p>
