@@ -20,7 +20,7 @@ export default function Header() {
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-900 font-mono text-[11px] font-bold text-white transition-transform group-hover:-rotate-6 dark:bg-zinc-100 dark:text-zinc-900">
             KG
           </span>
-          <span className="flex min-w-0 flex-col leading-none">
+          <span className="hidden min-w-0 flex-col leading-none sm:flex">
             <span className="truncate text-[13px] font-semibold tracking-tight text-zinc-900 sm:text-sm dark:text-zinc-50">
               Krishnakumar Ganesh
             </span>
@@ -30,7 +30,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-2">
           <nav className="flex items-center gap-0.5 sm:gap-1">
             {ROUTES.map(route => {
               const isActive =
